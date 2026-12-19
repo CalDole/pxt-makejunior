@@ -22,9 +22,6 @@ A dark blue-green **JR** category appears.
 |---|---|---|
 | 🏁 | Start cap | Runs the script when the micro:bit is switched on |
 | 👆 A / B | Start cap | Runs the script when button A or B is pressed |
-| ✊ A / B | Hold trigger | Repeats the script while button A or B is held down |
-| 📳 | Start cap | Runs the script when the micro:bit is shaken |
-| ⚖️ ⬅️ / ➡️ | Start cap | Runs the script when the micro:bit is tilted left or right |
 | 🖼️ picture | Command | Shows a picture (heart, happy, sad, star) |
 | 🔊 sound | Command | Plays a sound (bell, party, jump, sad) and waits until it is over |
 | 🧽 | Command | Clears the screen |
@@ -36,6 +33,9 @@ A dark blue-green **JR** category appears.
 
 | Block | Shape | What it does |
 |---|---|---|
+| ✊ A / B | Hold trigger | Repeats the script while button A or B is held down |
+| 📳 | Start cap | Runs the script when the micro:bit is shaken |
+| ⚖️ ⬅️ / ➡️ | Start cap | Runs the script when the micro:bit is tilted left or right |
 | 🌙 ☀️ 📳 ✊ A ✊ B | Sensor tile | Dark, bright, shaken, button A or B held. Fits only into a sensor socket |
 | ⏳ sensor | Command | Waits until the sensor sees it |
 | 🔁 sensor | Repeat-until wrapper | Repeats the blocks inside until the sensor sees it, then finishes the round |
