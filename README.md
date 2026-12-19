@@ -16,15 +16,21 @@ ScratchJr.
 
 A dark blue-green **JR** category appears.
 
-## Blocks (Level 1 starter)
+## Blocks (Level 1)
 
 | Block | Shape | What it does |
 |---|---|---|
+| 🏁 | Start cap | Runs the script when the micro:bit is switched on |
 | 👆 A / B | Start cap | Runs the script when button A or B is pressed |
+| ✊ A / B | Hold trigger | Repeats the script while button A or B is held down |
+| 📳 | Start cap | Runs the script when the micro:bit is shaken |
+| ⚖️ ⬅️ / ➡️ | Start cap | Runs the script when the micro:bit is tilted left or right |
 | 🖼️ picture | Command | Shows a picture (heart, happy, sad, star) |
+| 🔊 sound | Command | Plays a sound (bell, party, jump, sad) and waits until it is over |
 | 🧽 | Command | Clears the screen |
 | ⏱️ n | Command | Waits n tenths of a second (10 = 1 second) |
 | 🔁 n | Repeat wrapper | Runs the blocks inside n times |
+| ♾️ | Repeat wrapper | Runs the blocks inside again and again |
 
 The emoji are placeholders until real icons are designed.
 
