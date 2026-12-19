@@ -1,5 +1,5 @@
 /**
- * MakeJunior - Level 1 blocks.
+ * MakeJunior - picture blocks, Levels 1 to 3.
  *
  * Design rules:
  * one icon per block, at most one parameter, child-friendly units,
@@ -42,6 +42,19 @@ enum JrTilt {
     Left,
     //% block="➡️"
     Right
+}
+
+enum JrSensor {
+    //% block="🌙"
+    Dark,
+    //% block="☀️"
+    Bright,
+    //% block="📳"
+    Shaken,
+    //% block="✊ A"
+    ButtonA,
+    //% block="✊ B"
+    ButtonB
 }
 
 //% color="#00796B" weight=100 icon="\uf1b0" block="JR"
@@ -193,5 +206,119 @@ namespace jr {
             // Lets other scripts run, even if this one has no wait block.
             basic.pause(20)
         }
+    }
+
+    // ---------- Level 2: sensors ----------
+
+    // Light levels go from 0 to 255. Between the two limits it is neither dark nor bright.
+    const DARK_BELOW = 30
+    const BRIGHT_ABOVE = 150
+    let lightReady = false
+
+    function lightLevel(): number {
+        if (!lightReady) {
+            // The first reading after switching on is not reliable.
+            input.lightLevel()
+            basic.pause(200)
+            lightReady = true
+        }
+        return input.lightLevel()
+    }
+
+    /**
+     * What a sensor tile stands for: a question that is answered with yes or no.
+     * It has its own type, so that only sensor tiles fit into a sensor socket.
+     * Other extensions can make their own tiles with it.
+     */
+    export class Sensor {
+        constructor(public sees: () => boolean) { }
+    }
+
+    function check(kind: JrSensor): boolean {
+        switch (kind) {
+            case JrSensor.Dark: return lightLevel() < DARK_BELOW
+            case JrSensor.Bright: return lightLevel() > BRIGHT_ABOVE
+            case JrSensor.Shaken: return input.isGesture(Gesture.Shake)
+            case JrSensor.ButtonA: return input.buttonIsPressed(Button.A)
+            default: return input.buttonIsPressed(Button.B)
+        }
+    }
+
+    /**
+     * Sensor tile: dark, bright, shaken, or button A or B held down.
+     */
+    //% blockId=jr_sensor block="$kind"
+    //% kind.defl=JrSensor.Shaken
+    //% weight=40
+    export function sensor(kind: JrSensor): Sensor {
+        return new Sensor(() => check(kind))
+    }
+
+    /**
+     * Command: waits until the sensor sees it.
+     */
+    //% blockId=jr_wait_until block="⏳ $sensor"
+    //% sensor.shadow=jr_sensor
+    //% weight=38
+    export function waitUntil(sensor: Sensor): void {
+        while (!sensor.sees()) basic.pause(20)
+    }
+
+    /**
+     * Repeat-until wrapper: repeats the blocks inside it until the sensor sees it.
+     * The sensor is watched all the time, then the current round is finished.
+     */
+    //% blockId=jr_repeat_until block="🔁 $sensor"
+    //% sensor.shadow=jr_sensor
+    //% handlerStatement=1
+    //% weight=36
+    export function repeatUntil(sensor: Sensor, body: () => void): void {
+        let seen = sensor.sees()
+        let running = true
+        if (!seen) {
+            control.inBackground(function () {
+                while (running && !seen) {
+                    if (sensor.sees()) seen = true
+                    basic.pause(20)
+                }
+            })
+        }
+        while (!seen) {
+            body()
+            basic.pause(20)
+        }
+        running = false
+    }
+
+    // ---------- Level 3: fork ----------
+
+    // The standard editor allows only one arm per block, so the fork is two blocks.
+    let lastFork = true
+
+    /**
+     * Fork, first path: runs the blocks inside it if the sensor sees it.
+     */
+    //% blockId=jr_fork block="🔀 $sensor"
+    //% sensor.shadow=jr_sensor
+    //% handlerStatement=1
+    //% weight=30
+    export function fork(sensor: Sensor, body: () => void): void {
+        const seen = sensor.sees()
+        if (seen) body()
+        // Set last: forks inside the body and in other scripts cannot change the answer.
+        lastFork = seen
+    }
+
+    /**
+     * Fork, other path: put it right below the fork.
+     * Runs the blocks inside it if the sensor did not see it.
+     */
+    //% blockId=jr_fork_other block="↪️"
+    //% handlerStatement=1
+    //% weight=28
+    export function forkOther(body: () => void): void {
+        const seen = lastFork
+        if (!seen) body()
+        lastFork = seen
     }
 }

@@ -1,6 +1,6 @@
 {
     "name": "makejunior",
-    "version": "0.0.1",
+    "version": "0.1.0",
     "description": "MakeJunior: picture blocks for young children (about 5-8), in the spirit of ScratchJr, for the micro:bit. Works with Microsoft MakeCode.",
     "dependencies": {
         "core": "*"

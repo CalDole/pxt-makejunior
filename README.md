@@ -32,6 +32,21 @@ A dark blue-green **JR** category appears.
 | 🔁 n | Repeat wrapper | Runs the blocks inside n times |
 | ♾️ | Repeat wrapper | Runs the blocks inside again and again |
 
+## Blocks (Level 2: sensors)
+
+| Block | Shape | What it does |
+|---|---|---|
+| 🌙 ☀️ 📳 ✊ A ✊ B | Sensor tile | Dark, bright, shaken, button A or B held. Fits only into a sensor socket |
+| ⏳ sensor | Command | Waits until the sensor sees it |
+| 🔁 sensor | Repeat-until wrapper | Repeats the blocks inside until the sensor sees it, then finishes the round |
+
+## Blocks (Level 3: decisions)
+
+| Block | Shape | What it does |
+|---|---|---|
+| 🔀 sensor | Fork, first path | Runs the blocks inside if the sensor sees it |
+| ↪️ | Fork, other path | Goes right below 🔀. Runs the blocks inside if the sensor did not see it |
+
 The emoji are placeholders until real icons are designed.
 
 ## Build locally

@@ -1,4 +1,4 @@
-// Compile test: uses every Level 1 block.
+// Compile test: uses every block.
 
 // "Switch on: smile and ring the bell."
 jr.onStart(function () {
@@ -46,3 +46,22 @@ jr.onTilt(JrTilt.Right, function () {
         jr.wait(5)
     })
 })
+
+// "Level 2: blink until shaken, then wait for button A."
+function level2() {
+    jr.repeatUntil(jr.sensor(JrSensor.Shaken), function () {
+        jr.showPicture(JrPicture.Heart)
+        jr.clear()
+    })
+    jr.waitUntil(jr.sensor(JrSensor.ButtonA))
+}
+
+// "Level 3: sad face in the dark, happy face otherwise."
+function level3() {
+    jr.fork(jr.sensor(JrSensor.Dark), function () {
+        jr.showPicture(JrPicture.Sad)
+    })
+    jr.forkOther(function () {
+        jr.showPicture(JrPicture.Happy)
+    })
+}
