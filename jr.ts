@@ -12,7 +12,10 @@ enum JrButton {
     //% block="A"
     A,
     //% block="B"
-    B
+    B,
+    // The gold touch logo, drawn with characters. Only on the micro:bit V2.
+    //% block="(••)"
+    Logo
 }
 
 enum JrPicture {
@@ -54,7 +57,10 @@ enum JrSensor {
     //% block="✊ A"
     ButtonA,
     //% block="✊ B"
-    ButtonB
+    ButtonB,
+    // Only on the micro:bit V2.
+    //% block="✊ (••)"
+    ButtonLogo
 }
 
 //% color="#00796B" weight=100 icon="\uf1b0" block="JR"
@@ -72,32 +78,42 @@ namespace jr {
     }
 
     /**
-     * Start cap: runs the script when button A or B is pressed.
+     * Start cap: runs the script when button A, button B or the logo (V2) is pressed.
      */
     //% blockId=jr_on_button block="👆 $button"
     //% button.defl=JrButton.A
     //% weight=100
     export function onButton(button: JrButton, handler: () => void): void {
-        input.onButtonPressed(button == JrButton.A ? Button.A : Button.B, handler)
+        if (button == JrButton.Logo) input.onLogoEvent(TouchButtonEvent.Pressed, handler)
+        else input.onButtonPressed(button == JrButton.A ? Button.A : Button.B, handler)
     }
 
     /**
-     * Hold trigger: repeats the script while button A or B is held down.
-     * When the button is let go, the script finishes its current round and stops.
+     * Hold trigger: repeats the script while button A, button B or the logo (V2) is held down.
+     * When it is let go, the script finishes its current round and stops.
      */
     //% blockId=jr_while_held block="✊ $button"
     //% button.defl=JrButton.A
     //% weight=98
     export function whileHeld(button: JrButton, handler: () => void): void {
-        const source = button == JrButton.A ? EventBusSource.MICROBIT_ID_BUTTON_A : EventBusSource.MICROBIT_ID_BUTTON_B
-        const held = button == JrButton.A ? Button.A : Button.B
-        control.onEvent(source, EventBusValue.MICROBIT_BUTTON_EVT_DOWN, function () {
-            while (input.buttonIsPressed(held)) {
+        const repeatWhileHeld = function () {
+            while (isHeld(button)) {
                 handler()
                 // Lets other scripts run, even if this one has no wait block.
                 basic.pause(20)
             }
-        })
+        }
+        if (button == JrButton.Logo) {
+            input.onLogoEvent(TouchButtonEvent.Touched, repeatWhileHeld)
+        } else {
+            const source = button == JrButton.A ? EventBusSource.MICROBIT_ID_BUTTON_A : EventBusSource.MICROBIT_ID_BUTTON_B
+            control.onEvent(source, EventBusValue.MICROBIT_BUTTON_EVT_DOWN, repeatWhileHeld)
+        }
+    }
+
+    function isHeld(button: JrButton): boolean {
+        if (button == JrButton.Logo) return input.logoIsPressed()
+        return input.buttonIsPressed(button == JrButton.A ? Button.A : Button.B)
     }
 
     /**
@@ -239,13 +255,14 @@ namespace jr {
             case JrSensor.Dark: return lightLevel() < DARK_BELOW
             case JrSensor.Bright: return lightLevel() > BRIGHT_ABOVE
             case JrSensor.Shaken: return input.isGesture(Gesture.Shake)
-            case JrSensor.ButtonA: return input.buttonIsPressed(Button.A)
-            default: return input.buttonIsPressed(Button.B)
+            case JrSensor.ButtonA: return isHeld(JrButton.A)
+            case JrSensor.ButtonLogo: return isHeld(JrButton.Logo)
+            default: return isHeld(JrButton.B)
         }
     }
 
     /**
-     * Sensor tile: dark, bright, shaken, or button A or B held down.
+     * Sensor tile: dark, bright, shaken, or button A, button B or the logo (V2) held down.
      */
     //% blockId=jr_sensor block="$kind"
     //% kind.defl=JrSensor.Shaken

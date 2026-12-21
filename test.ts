@@ -25,6 +25,14 @@ jr.whileHeld(JrButton.B, function () {
     jr.wait(3)
 })
 
+// "Touch the logo: star. Hold it: bell."
+jr.onButton(JrButton.Logo, function () {
+    jr.showPicture(JrPicture.Star)
+})
+jr.whileHeld(JrButton.Logo, function () {
+    jr.playSound(JrSound.Bell)
+})
+
 // "Shake: sad face and sad sound."
 jr.onShake(function () {
     jr.showPicture(JrPicture.Sad)
@@ -54,6 +62,7 @@ function level2() {
         jr.clear()
     })
     jr.waitUntil(jr.sensor(JrSensor.ButtonA))
+    jr.waitUntil(jr.sensor(JrSensor.ButtonLogo))
 }
 
 // "Level 3: sad face in the dark, happy face otherwise."

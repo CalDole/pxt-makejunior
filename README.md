@@ -21,7 +21,7 @@ A dark blue-green **JR** category appears.
 | Block | Shape | What it does |
 |---|---|---|
 | 🏁 | Start cap | Runs the script when the micro:bit is switched on |
-| 👆 A / B | Start cap | Runs the script when button A or B is pressed |
+| 👆 A / B / (••) | Start cap | Runs the script when button A, button B or the gold touch logo is pressed |
 | 🖼️ picture | Command | Shows a picture (heart, happy, sad, star) |
 | 🔊 sound | Command | Plays a sound (bell, party, jump, sad) and waits until it is over |
 | 🧽 | Command | Clears the screen |
@@ -33,10 +33,10 @@ A dark blue-green **JR** category appears.
 
 | Block | Shape | What it does |
 |---|---|---|
-| ✊ A / B | Hold trigger | Repeats the script while button A or B is held down |
+| ✊ A / B / (••) | Hold trigger | Repeats the script while button A, button B or the touch logo is held down |
 | 📳 | Start cap | Runs the script when the micro:bit is shaken |
 | ⚖️ ⬅️ / ➡️ | Start cap | Runs the script when the micro:bit is tilted left or right |
-| 🌙 ☀️ 📳 ✊ A ✊ B | Sensor tile | Dark, bright, shaken, button A or B held. Fits only into a sensor socket |
+| 🌙 ☀️ 📳 ✊ A ✊ B ✊ (••) | Sensor tile | Dark, bright, shaken, button A, button B or the touch logo held. Fits only into a sensor socket |
 | ⏳ sensor | Command | Waits until the sensor sees it |
 | 🔁 sensor | Repeat-until wrapper | Repeats the blocks inside until the sensor sees it, then finishes the round |
 
@@ -46,6 +46,8 @@ A dark blue-green **JR** category appears.
 |---|---|---|
 | 🔀 sensor | Fork, first path | Runs the blocks inside if the sensor sees it |
 | ↪️ | Fork, other path | Goes right below 🔀. Runs the blocks inside if the sensor did not see it |
+
+The touch logo (••) only works on a micro:bit V2. A V1 has no touch logo.
 
 The emoji are placeholders until real icons are designed.
 
